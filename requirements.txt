@@ -1,0 +1,8 @@
+requests
+matplotlib
+datetime
+google-genai
+tavily-python
+yfinance
+python-dotenv
+streamlit
