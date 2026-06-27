@@ -9,7 +9,7 @@ This project provides live gold prices, market insights, news analysis, and AI-g
 ##  Live Demo
 
 ```
-https://huggingface.co/spaces/baharkarami/diabetes-prediction
+https://huggingface.co/spaces/baharkarami/gold-agent
 ```
 
 ---
