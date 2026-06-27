@@ -1,52 +1,63 @@
-# =========================
 # Python
-# =========================
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-*.so
+*$py.class
 
-# Virtual Environments
+# Virtual Environment
+.venv/
 venv/
 env/
-.venv/
 ENV/
 
-# =========================
-# PyCharm / IDE
-# =========================
-.idea/
-*.iml
+# Environment Variables
+.env
+.env.*
+key.env
 
-# =========================
 # Jupyter Notebook
-# =========================
 .ipynb_checkpoints/
 
-# =========================
+# PyCharm
+.idea/
+
+
 # Streamlit
-# =========================
 .streamlit/
 
-# =========================
 # OS Files
-# =========================
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# =========================
 # Logs
-# =========================
 *.log
 
+# Python Packaging
 
-# =========================
-# Env files
-# =========================
-.env
+build/
+dist/
+*.egg-info/
+.eggs/
 
-# =========================
-# Hugging Face / Deployment
-# =========================
-hf_cache/
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Cache
+.cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary Files
+*.tmp
+*.bak
+*.swp
+
+# Matplotlib Cache
+.matplotlib/
+
+# Local Database (if added later)
+*.db
+*.sqlite3
