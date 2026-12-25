@@ -1,268 +1,107 @@
-# 🏅 Gold Analysis AI Agent
+# Gold Analysis Agent
 
-An intelligent **bilingual (FA/EN) AI-powered gold market analysis system** built with Streamlit, real-time financial data, news retrieval, and Gemini LLM integration.
+A small agent that answers questions about the gold market in Persian or English. The model decides which tool it needs, reads the result and then writes the answer.
 
-This project provides live gold prices, market insights, news analysis, and AI-generated financial summaries in an interactive chat-based UI.
+Live demo: https://huggingface.co/spaces/baharkarami/gold-agent
 
----
+## Screenshots
 
-##  Live Demo
+![Chat with the agent](images/example1.png)
 
-```
-https://huggingface.co/spaces/baharkarami/gold-agent
-```
+![Market dashboard](images/example2.png)
 
----
+## What it can do
 
-##  Application Preview
+- Show the gold futures price and a 30 day chart
+- Calculate the 20 and 50 day moving averages and the 14 day RSI
+- Search this week's news
+- Estimate the value of 18k gold in Toman with the free market dollar rate
+- Remember the last few messages of the chat
 
-<p align="center">
-  <img src="images/example1.png" width="750"/>
-  <img src="images/example2.png" width="750"/>
-</p>
+Under each answer the app shows which tools were used.
 
----
+## How it works
 
-##  Live Features
+1. You ask a question.
+2. The model picks a tool, or answers directly if it doesn't need one.
+3. The tool runs and its result goes back to the model.
+4. The model writes the final answer.
 
-*  AI Chat Assistant for gold market questions (Persian & English)
-*  Real-time gold price (USD + Toman conversion)
-*  Latest financial & macroeconomic news integration
-*  Interactive gold price history chart
-*  Gemini-powered market analysis (LLM reasoning)
-*  Automatic language detection (FA / EN)
-*  Live USD → Toman conversion
-*  Context-aware financial insights
+| Tool | Data source |
+|---|---|
+| `get_price_history` | Yahoo Finance (`GC=F`) |
+| `get_technical_indicators` | calculated from Yahoo Finance prices |
+| `search_news` | Tavily |
+| `get_gold_value_in_toman` | Yahoo Finance and Navasan |
 
----
+## Built with
 
-##  System Architecture
+Python, Streamlit, Gemini API (or Ollama), yfinance, Tavily, Navasan and Matplotlib.
 
-The system is composed of three main layers:
-
-### 1. Data Layer
-
-* Yahoo Finance (`yfinance`) → Gold price (GC=F, XAUUSD)
-* Exchange rate API → USD to IRR conversion
-* Tavily API → Real-time financial news
-
-### 2. Intelligence Layer
-
-* Google Gemini 2.5 Flash
-* Prompt engineering for financial reasoning
-* Structured bilingual (FA/EN) analysis generation
-
-### 3. Application Layer
-
-* Streamlit UI
-* Chat-based interaction system
-* Sidebar market dashboard
-
----
-
-##  Project Structure
+## Project files
 
 ```
-Gold-Analysis-Agent/
-│
-├── images/
-│   ├── *.png
-├── app.py                  # Streamlit frontend UI
-├── gold_agent.py          # Core AI + data pipeline
-├── requirements.txt       # Dependencies
-├── key.env                # API keys (not committed)
-└── README.md
+app.py             user interface
+gold_agent.py      agent, tools and data
+eval_tools.py      checks which tools the model picks
+requirements.txt
+images/
 ```
 
----
-
-##  Core Modules
-
-###  1. Gold Price Fetching
-
-* Uses Yahoo Finance:
-
-  * `GC=F` (Gold Futures)
-  * `XAUUSD=X` (fallback)
-
-###  2. Currency Conversion
-
-* Fetches USD → IRR exchange rate
-* Converts to Toman automatically
-
-###  3. News Retrieval
-
-* Tavily Search API
-* Queries:
-
-  * inflation
-  * interest rates
-  * geopolitical events
-  * Federal Reserve decisions
-
-###  4. AI Analysis Engine
-
-* Gemini 2.5 Flash model
-* Prompt-based structured financial reasoning
-* Outputs:
-
-  * Market trend analysis
-  * Bullish factors
-  * Bearish factors
-  * Final disclaimer
-
----
-
-##  Streamlit Application
-
-### Sidebar Dashboard
-
-*  Live gold price (USD)
-*  Price chart (last 30 days)
-*  Latest news headlines
-*  Chat reset option
-
-### Chat Interface
-
-* User asks questions in FA or EN
-* AI responds with:
-
-  * Market analysis
-  * Price metrics
-  * Currency conversion (Toman)
-
----
-
-##  Example Output
-
-**User Question:**
-
->  What is the trend of gold next week?
-
-**AI Response Includes:**
-
-* Market trend interpretation
-* Impact of inflation / interest rates
-* Dollar strength analysis
-* Risk factors
-* Final disclaimer: *not financial advice*
-
----
-
-##  Installation & Setup
-
-### 1. Clone Repository
+## Run it locally
 
 ```bash
-git clone https://github.com/your-username/gold-analysis-agent.git
+git clone https://github.com/baharkarami/gold-analysis-agent.git
 cd gold-analysis-agent
-```
-
----
-
-### 2. Create Virtual Environment
-
-```bash
-python -m venv venv
-source venv/bin/activate   # Mac/Linux
-venv\Scripts\activate      # Windows
-```
-
----
-
-### 3. Install Dependencies
-
-```bash
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
----
+On macOS or Linux, activate with `source .venv/bin/activate`.
 
-### 4. Configure API Keys
-
-Create a `key.env` file:
+Create a file called `key.env`:
 
 ```
-GEMINI_API_KEY=your_gemini_key
-TAVILY_API_KEY=your_tavily_key
+GEMINI_API_KEY=your_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+TAVILY_API_KEY=your_key
+NAVASAN_API_KEY=your_key
 ```
 
----
+The Navasan key is optional. Without it you can type the dollar rate in the sidebar.
 
-### 5. Run Application
+Then start the app:
 
 ```bash
 streamlit run app.py
 ```
 
-Then open:
+## Using a local model
 
-```
-http://localhost:8501
-```
+You can use Ollama instead of Gemini:
 
----
-
-##  Requirements
-
-```
-requests
-matplotlib
-google-genai
-tavily-python
-yfinance
-python-dotenv
-streamlit
+```bash
+ollama pull llama3.2:3b
 ```
 
----
+Add these lines to `key.env`:
 
-##  AI Prompt Strategy
+```
+LLM_PROVIDER=ollama
+OLLAMA_MODEL=llama3.2:3b
+```
 
-The system dynamically builds prompts including:
+In my test this small model wrote poor Persian and read the trend the wrong way, so I use Gemini for real answers.
 
-* Current gold price (USD & Toman)
-* Latest macroeconomic news
-* User question (FA/EN)
-* Market context
+## Limitations
 
-This allows Gemini to generate **context-aware financial reasoning** instead of generic responses.
+- Prices are futures prices, not spot.
+- The Toman value does not include premium, making charge or tax.
+- The dollar rate is updated every 8 hours at most.
+- The chat is cleared when the page is refreshed.
+- The model can make mistakes. This is not financial advice.
 
----
+## Author
 
-##  Key Features Summary
-
-* Real-time financial data integration
-* AI-driven market interpretation
-* Bilingual intelligence (FA/EN)
-* Live chart visualization
-* News-aware reasoning system
-* Lightweight Streamlit deployment
-
----
-
-##  Disclaimer
-
-This application is for **educational and analytical purposes only**.
-
-It does not provide financial advice.
-
----
-
-##  Author
-
-**Bahar Karami**
-
----
-
-## If you like this project
-
-If this project helps you, consider giving it a ⭐ on GitHub.
-
----
-
-## License
-
-This project is for educational purposes.
-
-
+Bahar Karami
